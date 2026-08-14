@@ -3,33 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guia Antirracista: Análise e Ação</title>
-  <meta name="description" content="Um guia abrangente sobre racismo estrutural, ação direta antirracista e ferramentas para mudança social." />
+  <title>Racismo Religioso e Pânico Satânico | Guia Antirracista</title>
+  <meta name="description" content="Análise da demonização de práticas espirituais de matriz africana no Brasil: pânico satânico, o Caso Evandro, controle social, resistência e ferramentas de ação antirracista." />
+  <meta property="og:title" content="Racismo Religioso e Pânico Satânico" />
+  <meta property="og:description" content="Do Caso Evandro ao pânico satânico global: como sociedades constroem o inimigo interno e quem paga a conta." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
   <header>
     <div class="header-content">
       <div class="site-title">
         <h1>Guia Antirracista</h1>
       </div>
-      <button class="nav-toggle" aria-label="Abrir menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
-      <nav>
+      <nav id="main-nav" aria-label="Seções do guia">
         <ul>
-          <li><a href="#intro">Intro</a></li>
-          <li><a href="#panic">Pânico</a></li>
-          <li><a href="#evandro">Evandro</a></li>
-          <li><a href="#percepcao">Percepção</a></li>
+          <li><a href="#introducao">Introdução</a></li>
+          <li><a href="#panic">Pânico Satânico</a></li>
+          <li><a href="#evandro">Caso Evandro</a></li>
+          <li><a href="#percepcao">Percepção Pública</a></li>
+          <li><a href="#controle">Controle e Resistência</a></li>
+          <li><a href="#impacto">Impactos e Futuro</a></li>
+          <li><a href="#academico">Perspectivas Acadêmicas</a></li>
+          <li><a href="#vozes">Vozes da Comunidade</a></li>
           <li><a href="#acao-direta">Ação Direta</a></li>
           <li><a href="#engajamento">Engajamento</a></li>
           <li><a href="#ferramentas">Ferramentas</a></li>
+          <li><a href="#recursos">Recursos</a></li>
         </ul>
       </nav>
     </div>
@@ -49,7 +60,7 @@
         <h4>Sobre este Guia</h4>
         <p>Um projeto colaborativo para disseminar conhecimento e estratégias de ação antirracista.</p>
       </div>
-      
+
       <div class="footer-section">
         <h4>Canais de Denúncia</h4>
         <ul>
@@ -58,7 +69,7 @@
           <li>Ouvidorias Locais</li>
         </ul>
       </div>
-      
+
       <div class="footer-section">
         <h4>Links Úteis</h4>
         <ul>
@@ -69,34 +80,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    // Menu móvel
-    const navToggle = document.querySelector('.nav-toggle');
-    const nav = document.querySelector('nav');
-    
-    navToggle.addEventListener('click', () => {
-      nav.classList.toggle('active');
-      navToggle.setAttribute('aria-expanded', 
-        nav.classList.contains('active')
-      );
-    });
-
-    // Fechar menu ao clicar em um link
-    document.querySelectorAll('nav a').forEach(link => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('active');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // Fechar menu ao redimensionar para desktop
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 768) {
-        nav.classList.remove('active');
-        navToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  </script>
 </body>
 </html>
