@@ -195,3 +195,39 @@ footer {
     margin: -1rem;
   }
 }
+/* Link de salto para o conteúdo (acessibilidade por teclado) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent-color);
+  color: var(--primary-color);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Entrada suave das seções. O estado inicial fica sob .js-anim, aplicada
+   por js/main.js só depois que o conteúdo entrou — assim uma falha de JS
+   nunca deixa o guia invisível. */
+.js-anim .section-content {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.js-anim .section-content.visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-anim .section-content,
+  .js-anim .section-content.visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
