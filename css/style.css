@@ -231,3 +231,46 @@ footer {
     transition: none;
   }
 }
+
+
+/* Leitura e imagens (2026-12-02): imagens reais do Commons com crédito; guias "typography" e
+   "optimize-image-priority" do modern-web-guidance. */
+.section-content {
+  max-width: 72ch;
+  margin-inline: auto;
+  padding-block: 2.5rem;
+  line-height: 1.6;
+}
+.section-content + .section-content { border-top: 1px solid #e5e2dc; }
+.section-content h2 {
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin-block: 0 1.25rem;
+}
+.section-content p { text-wrap: pretty; }
+.section-content figure {
+  margin: 0 0 1.75rem;
+}
+.section-content figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  background: #ece9e3;
+}
+.section-content figcaption {
+  margin-block-start: 0.6rem;
+  font-size: 0.95rem;
+  color: #4a4740;
+}
+.section-content figcaption .credito {
+  display: block;
+  margin-block-start: 0.25rem;
+  font-size: 0.8rem;
+  color: #77736b;
+}
+.section-content figcaption .credito a { color: inherit; }
+body { overflow-wrap: break-word; }
