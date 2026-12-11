@@ -61,3 +61,7 @@ a { color: inherit; text-decoration-color: var(--hk-acento); text-underline-offs
 a:hover { text-decoration-thickness: 2px; }
 ::selection { background: var(--hk-acento); color: var(--hk-chao); }
 :where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--hk-acento); outline-offset: 3px; }
+
+/* Faixa de contato no fim de cada página do acervo. */
+.hako-contato { border-top: 1px solid var(--hk-linha); background: var(--hk-chao); color: var(--hk-apagado); font: 400 .9375rem/1.5 var(--texto); padding: 1.25rem 1rem; text-align: center; }
+.hako-contato a { color: var(--hk-tinta); font-weight: 600; }
