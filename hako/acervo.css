@@ -1,0 +1,67 @@
+/* Visual Bancada de Prova para páginas antigas do acervo.
+   Entra por último no <head> e troca só cores, fontes e cantos; texto e funcionamento ficam como estão.
+   Fonte única: ~/.claude/skills/paginas-em-evolucao/scaffolds/bancada-de-prova/acervo.css */
+
+@font-face { font-family: "Ombros"; src: url("fonts/ombros-100_900-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "PlexSans"; src: url("fonts/plex-sans-400-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "PlexMono"; src: url("fonts/plex-mono-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "PlexMono"; src: url("fonts/plex-mono-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --hk-chao: #ecefea; --hk-cartao: #e1e6df; --hk-tinta: #101412; --hk-apagado: #3d453f;
+  --hk-linha: rgba(16, 20, 18, .16); --hk-acento: #b82018; --hk-acento-suave: #f3dcd8;
+  --hk-ok: #14633d; --hk-ok-suave: #d9ebe0; --hk-aviso: #7a5208; --hk-aviso-suave: #f1e6cf;
+  --hk-info: #234f6b; --hk-info-suave: #dce8ef; --hk-codigo: #d6ddd5;
+  --display: "Ombros", "Arial Narrow", Impact, sans-serif;
+  --texto: "PlexSans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "PlexMono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hk-chao: #0c0f0e; --hk-cartao: #141917; --hk-tinta: #ecefea; --hk-apagado: #b4beb7;
+    --hk-linha: rgba(236, 239, 234, .16); --hk-acento: #ff6358; --hk-acento-suave: #2a1513;
+    --hk-ok: #55d492; --hk-ok-suave: #12241a; --hk-aviso: #e0b25e; --hk-aviso-suave: #2a2114;
+    --hk-info: #86b7d6; --hk-info-suave: #14212a; --hk-codigo: #1b211e;
+  }
+}
+:root[data-theme="dark"] {
+  --hk-chao: #0c0f0e; --hk-cartao: #141917; --hk-tinta: #ecefea; --hk-apagado: #b4beb7;
+  --hk-linha: rgba(236, 239, 234, .16); --hk-acento: #ff6358; --hk-acento-suave: #2a1513;
+  --hk-ok: #55d492; --hk-ok-suave: #12241a; --hk-aviso: #e0b25e; --hk-aviso-suave: #2a2114;
+  --hk-info: #86b7d6; --hk-info-suave: #14212a; --hk-codigo: #1b211e;
+}
+
+/* Nomes usados pelas páginas antigas, nos dois jogos (inglês e português), apontando para a mesma paleta. */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"], :root[data-theme="light"] {
+  --bg: var(--hk-chao); --bg-elev: var(--hk-cartao); --fg: var(--hk-tinta); --fg-dim: var(--hk-apagado);
+  --line: var(--hk-linha); --accent: var(--hk-acento); --accent-soft: var(--hk-acento-suave);
+  --a: var(--hk-acento); --b: var(--hk-ok);
+  --ok: var(--hk-ok); --ok-soft: var(--hk-ok-suave); --warn: var(--hk-aviso); --warn-soft: var(--hk-aviso-suave);
+  --danger: var(--hk-acento); --danger-soft: var(--hk-acento-suave); --info: var(--hk-info); --info-soft: var(--hk-info-suave);
+  --radius: 0;
+  --papel: var(--hk-chao); --folha: var(--hk-cartao); --tinta: var(--hk-tinta); --apagado: var(--hk-apagado);
+  --linha: var(--hk-linha); --carimbo: var(--hk-acento); --marca: var(--hk-acento-suave); --arquivo: var(--hk-ok);
+  --alerta: var(--hk-acento); --codigo: var(--hk-codigo); --titulo: var(--display);
+  --primary-color: var(--hk-cartao); --accent-color: var(--hk-acento); --text-color: var(--hk-tinta); --light-text: var(--hk-tinta);
+}
+
+html, body { background-color: var(--hk-chao); color: var(--hk-tinta); }
+body { font-family: var(--texto); -webkit-font-smoothing: antialiased; }
+body :is(h1, h2) {
+  font-family: var(--display) !important;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  line-height: 1.08;
+}
+body :is(h3, h4, button, input, select, textarea, label) { font-family: var(--texto); }
+body :is(code, pre, kbd, samp) { font-family: var(--mono); }
+a { color: inherit; text-decoration-color: var(--hk-acento); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--hk-acento); color: var(--hk-chao); }
+:where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--hk-acento); outline-offset: 3px; }
+
+/* Faixa de contato no fim de cada página do acervo. */
+.hako-contato { border-top: 1px solid var(--hk-linha); background: var(--hk-chao); color: var(--hk-apagado); font: 400 .9375rem/1.5 var(--texto); padding: 1.25rem 1rem; text-align: center; }
+.hako-contato a { color: var(--hk-tinta); font-weight: 600; }
